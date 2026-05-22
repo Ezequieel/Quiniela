@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiniela Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">QP</span>
+        <div>
+          <h1>Quiniela Pro</h1>
+          <p>1X2 + Marcador Exacto</p>
+        </div>
+      </div>
+      <div id="sessionInfo" class="session hidden">
+        <div>
+          <strong id="userName"></strong>
+          <span id="userRole" class="role-pill"></span>
+        </div>
+        <button id="logoutBtn" class="btn btn-outline">Salir</button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section id="authView" class="card auth-card">
+        <h2>Entrar al sistema</h2>
+        <p class="subtext">Inicia sesion o crea usuario para comenzar a pronosticar.</p>
+
+        <div class="tabs">
+          <button id="tabLogin" class="tab active" type="button">Login</button>
+          <button id="tabRegister" class="tab" type="button">Registro</button>
+        </div>
+
+        <form id="loginForm" class="form">
+          <label>Email</label>
+          <input name="email" type="email" required placeholder="admin@quiniela.local" />
+          <label>Password</label>
+          <input name="password" type="password" required placeholder="******" />
+          <button class="btn btn-primary" type="submit">Ingresar</button>
+        </form>
+
+        <form id="registerForm" class="form hidden">
+          <label>Nombre</label>
+          <input name="name" type="text" required placeholder="Tu nombre" />
+          <label>Email</label>
+          <input name="email" type="email" required placeholder="tu@email.com" />
+          <label>Password</label>
+          <input name="password" type="password" required minlength="6" placeholder="minimo 6 caracteres" />
+          <button class="btn btn-primary" type="submit">Crear cuenta</button>
+        </form>
+      </section>
+
+      <section id="appView" class="hidden">
+        <div class="grid">
+          <article class="card">
+            <div class="card-head">
+              <h3>Jornadas</h3>
+              <button id="refreshBtn" class="btn btn-soft" type="button">Actualizar</button>
+            </div>
+            <div class="inline">
+              <select id="jornadaSelect"></select>
+              <button id="loadJornadaBtn" class="btn btn-soft" type="button">Ver</button>
+            </div>
+            <div id="jornadasList" class="list"></div>
+          </article>
+
+          <article class="card" id="adminPanel">
+            <h3>Panel Admin</h3>
+            <form id="createJornadaForm" class="form compact">
+              <label>Nueva jornada</label>
+              <input name="nombre" type="text" required placeholder="Jornada 2" />
+              <label>Inicio</label>
+              <input name="fechaInicio" type="datetime-local" />
+              <label>Cierre</label>
+              <input name="fechaCierre" type="datetime-local" />
+              <button class="btn btn-primary" type="submit">Crear jornada</button>
+            </form>
+            <hr />
+            <form id="createPartidoForm" class="form compact">
+              <label>Jornada</label>
+              <select name="jornadaId" id="jornadaPartidoSelect"></select>
+              <label>Local</label>
+              <input name="localEquipo" type="text" required placeholder="Barcelona" />
+              <label>Visita</label>
+              <input name="visitaEquipo" type="text" required placeholder="Real Madrid" />
+              <label>Fecha partido</label>
+              <input name="fechaPartido" type="datetime-local" required />
+              <button class="btn btn-primary" type="submit">Crear partido</button>
+            </form>
+          </article>
+
+          <article class="card" id="userPanel">
+            <h3>Pronosticar</h3>
+            <div id="partidosList" class="list"></div>
+          </article>
+
+          <article class="card" id="adminResultPanel">
+            <h3>Cargar resultado oficial</h3>
+            <form id="loadResultadoForm" class="form compact">
+              <label>Partido</label>
+              <select id="resultadoPartidoSelect" name="partidoId"></select>
+              <label>Goles local</label>
+              <input name="localGoles" type="number" min="0" required />
+              <label>Goles visita</label>
+              <input name="visitaGoles" type="number" min="0" required />
+              <button class="btn btn-primary" type="submit">Guardar resultado</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <h3>Mis pronosticos (jornada)</h3>
+            <div id="misPronosticos" class="list"></div>
+          </article>
+
+          <article class="card">
+            <h3>Ranking global</h3>
+            <div id="rankingGlobal" class="list"></div>
+          </article>
+
+          <article class="card">
+            <h3>Ranking por jornada</h3>
+            <div id="rankingJornada" class="list"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "quiniela-system",
+  "version": "1.0.0",
+  "description": "API de quiniela de futbol con 1X2 y marcador exacto",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:init": "node scripts/init-db.js"
+  },
+  "keywords": [
+    "quiniela",
+    "futbol",
+    "api",
+    "sqlserver"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.5.0",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "msnodesqlv8": "^5.1.1",
+    "mssql": "^11.0.1"
+  }
+}
